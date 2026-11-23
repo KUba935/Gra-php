@@ -43,7 +43,7 @@
         "Kto był faraonem w czasach budowy Wielkiej Piramidy?" => "Cheops",
         "Kto otworzył drogę do Indii wokół Przylądka Dobrej Nadziei?" => "Bartłomiej Diaz"
         ],
-        "wiedza ogólna" => [
+        "wiedza" => [
         "Ile ma sekund w jednej minucie?" => "60",
         "Jaki symbol chemiczny ma tlen?" => "O",
         "Ile jest dni w roku przestępnym?" => "366",
@@ -63,11 +63,15 @@
     if (($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST["get_category"]))) {
         $category = strtolower($_POST['category']);
 
+        if ($category == null) {
+            return;
+        }
+
         if (!(isset($wszystkie_pytania[$category]))) {
             echo "kategoria nie istnieje";
         }
 
-        if (count($wszystkie_pytania[$category]) != 10) {
+        if (count($wszystkie_pytania[$category]) < 10) {
             echo "kategoria nie posiada 10 pytań";
         }
 
@@ -76,7 +80,7 @@
         }
 
         echo "<br>";
-        $losowa_liczbe_z_kategorii = rand(1,count($wszystkie_pytania[$category]));
+        $losowa_liczbe_z_kategorii = rand(0,count($wszystkie_pytania[$category])-1);
 
         echo array_keys($wszystkie_pytania[$category])[$losowa_liczbe_z_kategorii];
     }
@@ -84,9 +88,17 @@
     // SPRAWDZANIE ODPOWIEDZI    
 
     // ODCZTYWANIE ODPOWIEDZI
+
+    if (($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST["get_category"]))) {
+        $category = $_POST['category'];
+        echo $category;
+    }
+
     if (($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST["submit_ans"]))) {
         $ans = strtolower($_POST['answer']);
-        if ($ans == strtolower($wszystkie_pytania[$category])[$losowa_liczbe_z_kategorii]) {
+        // echo $ans;
+        // echo $wszystkie_pytania. " SKIBIDI ERROR 2 ". $category . " SKIBIDI ERROR 3 ". $losowa_liczbe_z_kategorii;
+        if ($ans == strtolower($wszystkie_pytania[$category])[$losowa_liczbe_z_kategorii]) {  // PRZYRÓWNAĆ DO WARTOŚCI KLUCZA
             echo "Poprawnie";
         }
     }
