@@ -7,24 +7,23 @@ body {
     margin: 0;
     padding: 0;
     height: 100vh;
-    background-image: url('quiz2.png');
+    background-image: url('qquiz.png');
     background-size: cover;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: aliceblue;
+    background-position: center;
 }
 h1 {
     margin-bottom: 20px;
-    color: rgb(255, 255, 255);
-    text-shadow: 2px 2px 4px rgb(13, 49, 128);
+    color: rgb(13, 49, 128);
+    text-shadow: 2px 2px 4px rgb(8, 24, 68);
 }
 #glowne{
     display: flex;
     align-items: center;
     width: 500px;
-    background-color: azure;
+    background-color: rgb(177, 126, 31);
     margin-bottom: 15px;
     border-radius: 13px;
     flex-direction: column;
-}
-form{
-    
 }
