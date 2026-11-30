@@ -8,7 +8,7 @@
 
     $wszystkie_pytania = [
         "filmy" => [
-            "Kto zagrał głównego bohatera w 'Matrixie'?" => "Keanu Reeves",
+            "Kto zagrał głównego bohatera w filmie 'Matrix'?" => "Keanu Reeves",
             "Jaki film zdobył Oscara w 2020 roku?" => "Parasite",
             "Kim jest Tony Stark?" => "Iron Man",
             "W jakiej serii filmów występuje postać Anakin Skywalker?" => "Gwiezdne Wojny",
@@ -98,9 +98,7 @@
             } else {
                 echo "<br>Źle! Poprawna odpowiedź to: " . $_SESSION["poprawna_odpowiedz"];
             }
-        } else {
-            echo "<br>Najpierw wybierz kategorię i wylosuj pytanie!";
-        }
+        } 
     }
 ?>
 
@@ -110,6 +108,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quiz App 🧠</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <section id='glowne'>
